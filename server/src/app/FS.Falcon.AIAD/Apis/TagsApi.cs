@@ -51,6 +51,7 @@ public class TagsApi : IWebApi
                 displayOrder = t.DisplayOrder,
                 path = t.Path,
                 level = t.Level,
+                attributes = t.Attributes,
                 status = t.Status,
                 createdAt = t.CreatedAt,
                 updatedAt = t.UpdatedAt
@@ -76,6 +77,7 @@ public class TagsApi : IWebApi
             displayOrder = t.DisplayOrder,
             path = t.Path,
             level = t.Level,
+            attributes = t.Attributes,
             createdAt = t.CreatedAt
         }).ToList();
     }
@@ -103,6 +105,7 @@ public class TagsApi : IWebApi
             displayOrder = tag.DisplayOrder,
             path = tag.Path,
             level = tag.Level,
+            attributes = tag.Attributes,
             status = tag.Status,
             createdAt = tag.CreatedAt,
             updatedAt = tag.UpdatedAt
@@ -127,6 +130,7 @@ public class TagsApi : IWebApi
             displayOrder = t.DisplayOrder,
             path = t.Path,
             level = t.Level,
+            attributes = t.Attributes,
             createdAt = t.CreatedAt
         }).ToList();
     }
@@ -158,6 +162,7 @@ public class TagsApi : IWebApi
             displayOrder = t.DisplayOrder,
             path = t.Path,
             level = t.Level,
+            attributes = t.Attributes,
             createdAt = t.CreatedAt
         }).ToList();
     }
@@ -176,6 +181,7 @@ public class TagsApi : IWebApi
             Color = request.Color,
             Icon = request.Icon,
             DisplayOrder = request.DisplayOrder ?? 0,
+            Attributes = request.Attributes,
             Status = request.Status ?? "Active",
             CreatedAt = DateTime.UtcNow
         };
@@ -249,6 +255,7 @@ public class TagsApi : IWebApi
         if (request.Icon != null) tag.Icon = request.Icon;
         if (request.DisplayOrder.HasValue) tag.DisplayOrder = request.DisplayOrder.Value;
         if (request.ParentId.HasValue) tag.ParentId = request.ParentId;
+        if (request.Attributes != null) tag.Attributes = request.Attributes;
         if (request.Status != null) tag.Status = request.Status;
         
         // 如果 ParentId 改变，需要重新计算 Path 和 Level
@@ -353,6 +360,7 @@ public class TagsApi : IWebApi
             displayOrder = tag.DisplayOrder,
             path = tag.Path,
             level = tag.Level,
+            attributes = tag.Attributes,
             status = tag.Status,
             createdAt = tag.CreatedAt,
             updatedAt = tag.UpdatedAt,
@@ -372,6 +380,7 @@ public class CreateTagRequest
     public string? Color { get; set; }
     public string? Icon { get; set; }
     public int? DisplayOrder { get; set; }
+    public string? Attributes { get; set; } // 扩展属性（JSON 键值对文本）
     public string? Status { get; set; }
 }
 
@@ -386,6 +395,7 @@ public class UpdateTagRequest
     public string? Color { get; set; }
     public string? Icon { get; set; }
     public int? DisplayOrder { get; set; }
+    public string? Attributes { get; set; } // 扩展属性（JSON 键值对文本）
     public string? Status { get; set; }
 }
 

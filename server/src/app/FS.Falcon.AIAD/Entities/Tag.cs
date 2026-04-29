@@ -44,6 +44,9 @@ public class Tag : IDbEntity, ITenant
     [Required]
     public int Level { get; set; } = 0; // 层级深度（0为根节点）
     
+    [Column("Attributes")]
+    public string? Attributes { get; set; } // 扩展属性（JSON 键值对文本，如 {"platform":"google","category":"banner"}）
+    
     [Column("Status")]
     [Required]
     public string Status { get; set; } = "Active"; // Active, Archived
