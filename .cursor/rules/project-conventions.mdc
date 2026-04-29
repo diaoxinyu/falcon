@@ -1,0 +1,50 @@
+---
+description: Project-wide development conventions for Falcon Ad Manager
+alwaysApply: true
+---
+
+# Project Conventions
+
+## Package Manager
+
+- Use **pnpm** as the frontend package manager (not npm/yarn).
+- Run `pnpm install`, `pnpm add <pkg>`, `pnpm run dev`, etc.
+- The lockfile is `pnpm-lock.yaml`; never generate or modify `package-lock.json` or `yarn.lock`.
+
+## Shell Environment
+
+- Use **Git Bash** to execute all shell commands and scripts.
+- Use POSIX-style paths (forward slashes) in scripts: `src/components/`, not `src\components\`.
+- Prefer `#!/usr/bin/env bash` as the shebang for any shell scripts.
+
+## Project Structure
+
+| Path | Description |
+|------|-------------|
+| `ui/` | React + Vite + Tailwind CSS v4 frontend |
+| `server/Falcon.Api/` | C# ASP.NET Core 10 Web API backend |
+| `DESIGN.md` | Design system tokens (colors, typography, spacing) |
+
+## Frontend (`ui/`)
+
+- Language: TypeScript (strict mode)
+- Styling: Tailwind CSS v4 with design tokens defined in `ui/src/index.css` via `@theme`
+- Routing: React Router v7
+- Component location: `ui/src/components/` (reusable), `ui/src/pages/` (route pages), `ui/src/layouts/` (layouts)
+
+## UI Design
+
+- Use **Stitch MCP** to create UI designs, page mockups, and component design concepts before implementing frontend UI.
+- Keep generated designs aligned with `DESIGN.md` and the Tailwind design tokens in `ui/src/index.css`.
+
+## Backend (`server/`)
+
+- Language: C# / .NET 10
+- Pattern: Controller-based Web API
+- CORS is configured to allow `http://localhost:3000`
+
+## Dev Servers
+
+- Frontend: `pnpm run dev` → `http://localhost:3000`
+- Backend: `dotnet run` (in `server/Falcon.Api/`) → `http://localhost:5109`
+- Vite proxies `/api/*` to the backend automatically.

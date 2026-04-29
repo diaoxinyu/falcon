@@ -1,0 +1,53 @@
+{
+  "name": "falcon",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+
+    "server": "dotnet run --project ../server/Falcon.Api",
+    "server:build": "dotnet build ../server/Falcon.Api -c Debug",
+    "server:publish": "dotnet publish ../server/Falcon.Api -c Release --self-contained -o ../server/Falcon.Api/publish",
+    "electron:compile": "tsc -p electron/tsconfig.json",
+    "dev:full": "concurrently -k -n api,vite -c blue,green \"pnpm server\" \"vite\"",
+    "electron:dev": "pnpm server:build && concurrently -k -n vite,electron -c green,magenta \"ELECTRON=true vite\" \"wait-on http://localhost:3000 && pnpm electron:compile && VITE_DEV_SERVER_URL=http://localhost:3000 electron dist-electron/main.js\"",
+    "electron:build": "pnpm server:publish && ELECTRON=true pnpm build && pnpm electron:compile && electron-builder",
+    "electron:preview": "pnpm electron:compile && electron dist-electron/main.js"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.2.3",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "react-router-dom": "^7.14.1",
+    "tailwindcss": "^4.2.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "electron",
+      "electron-winstaller"
+    ]
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@types/node": "^24.12.2",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "concurrently": "^9.2.1",
+    "electron": "^41.3.0",
+    "electron-builder": "^26.8.1",
+    "eslint": "^9.39.4",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.5.0",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.58.2",
+    "vite": "^8.0.9",
+    "wait-on": "^9.0.5"
+  }
+}

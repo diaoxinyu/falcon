@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Compile Remove="Config\**" />
+		<EmbeddedResource Remove="Config\**" />
+		<None Remove="Config\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Volo.Abp.Core" Version="10.0.1" />
+		<!-- Google API 客户端库（用于 OAuth 2.0 和 Google Ads API） -->
+		<!-- HttpClient 工厂支持 -->
+	</ItemGroup>
+
+
+</Project>
+

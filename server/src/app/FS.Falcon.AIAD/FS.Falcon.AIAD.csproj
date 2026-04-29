@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Domain\**" />
+    <EmbeddedResource Remove="Domain\**" />
+    <None Remove="Domain\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\framework\FS.Falcon.Abstract\FS.Falcon.Abstract.csproj" />
+    <ProjectReference Include="..\..\framework\FS.Falcon.Core\FS.Falcon.Core.csproj" />
+  </ItemGroup>
+ 
+
+  <ItemGroup>
+    <!-- 将 DbScript 目录下的 SQL 脚本复制到输出目录 -->
+    <None Include="DbScript\**\*.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="DbScript\**\*.md">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+ 
+
+  <ItemGroup>
+    <PackageReference Include="Google.Ads.GoogleAds" Version="24.1.1" />
+  </ItemGroup>
+
+</Project>

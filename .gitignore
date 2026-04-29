@@ -1,0 +1,22 @@
+# ── Node / Frontend ──
+node_modules/
+ui/dist/
+
+# ── .NET / Backend ──
+server/**/bin/
+server/**/obj/
+
+# ── IDE ──
+.vs/
+.vscode/
+*.suo
+*.user
+
+# ── OS ──
+.DS_Store
+Thumbs.db
+
+# ── Environment ──
+.env
+.env.*
+*.local
